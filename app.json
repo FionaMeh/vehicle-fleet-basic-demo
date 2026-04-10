@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "vehicle-fleet-basic-demo",
-    "slug": "vehicle-fleet-basic-demo",
+    "name": "fleet-track-demo",
+    "slug": "fleet-track-demo",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "vehiclefleetbasicdemo",
+    "scheme": "fleettrackdemo",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
@@ -20,11 +20,10 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "static",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      "expo-router",
       [
         "expo-splash-screen",
         {
@@ -36,9 +35,6 @@
         }
       ]
     ],
-    "experiments": {
-      "typedRoutes": true,
-      "reactCompiler": true
-    }
+    "experiments": {}
   }
 }
