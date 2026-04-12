@@ -19,8 +19,26 @@ export default function LoginScreen({ navigation }: Props) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [focusedField, setFocusedField] = useState<'email' | 'password' | null>(null);
+  const [emailError, setEmailError] = useState('');
+  const [passwordError, setPasswordError] = useState('');
 
   function handleSignIn() {
+    let valid = true;
+
+    if (!email) {
+      setEmailError('Email is required');
+      valid = false;
+    } else if (!email.includes('@') || !email.includes('.')) {
+      setEmailError('Please enter a valid email');
+      valid = false;
+    }
+
+    if (!password) {
+      setPasswordError('Password is required');
+      valid = false;
+    }
+
+    if (!valid) return;
     navigation.replace('MainTabs');
   }
 
@@ -48,31 +66,41 @@ export default function LoginScreen({ navigation }: Props) {
               style={[
                 styles.input,
                 focusedField === 'email' && styles.inputFocused,
+                !!emailError && styles.inputError,
               ]}
               placeholder="you@company.com"
               placeholderTextColor="#94A3B8"
               autoCapitalize="none"
               keyboardType="email-address"
               value={email}
-              onChangeText={setEmail}
+              onChangeText={(text) => {
+                setEmail(text);
+                if (emailError) setEmailError('');
+              }}
               onFocus={() => setFocusedField('email')}
               onBlur={() => setFocusedField(null)}
             />
+            {!!emailError && <Text style={styles.errorText}>{emailError}</Text>}
 
             <Text style={[styles.label, { marginTop: 16 }]}>Password</Text>
             <TextInput
               style={[
                 styles.input,
                 focusedField === 'password' && styles.inputFocused,
+                !!passwordError && styles.inputError,
               ]}
               placeholder="••••••••"
               placeholderTextColor="#94A3B8"
               secureTextEntry
               value={password}
-              onChangeText={setPassword}
+              onChangeText={(text) => {
+                setPassword(text);
+                if (passwordError) setPasswordError('');
+              }}
               onFocus={() => setFocusedField('password')}
               onBlur={() => setFocusedField(null)}
             />
+            {!!passwordError && <Text style={styles.errorText}>{passwordError}</Text>}
 
             <TouchableOpacity
               style={styles.button}
@@ -169,6 +197,14 @@ const styles = StyleSheet.create({
   inputFocused: {
     borderColor: '#2563EB',
     backgroundColor: '#FFFFFF',
+  },
+  inputError: {
+    borderColor: '#EF4444',
+  },
+  errorText: {
+    fontSize: 11,
+    color: '#EF4444',
+    marginTop: 4,
   },
   button: {
     marginTop: 24,

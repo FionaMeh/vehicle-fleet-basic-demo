@@ -83,7 +83,7 @@ export default function FleetOverviewScreen({ navigation }: Props) {
           title="Fleet Overview"
           subtitle="Live vehicle status"
           rightElement={
-            <TouchableOpacity activeOpacity={0.75}>
+            <TouchableOpacity activeOpacity={0.75} onPress={() => navigation.navigate('Settings')}>
               <Text style={styles.menuIcon}>☰</Text>
             </TouchableOpacity>
           }

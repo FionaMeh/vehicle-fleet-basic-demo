@@ -1,9 +1,12 @@
+import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
   Platform,
   StyleSheet,
+  Text,
+  TouchableOpacity,
   View,
 } from 'react-native';
 
@@ -12,9 +15,12 @@ const API_BASE = Platform.OS === 'android' ? 'http://10.0.2.2:3000' : 'http://lo
 import ScreenHeader from '@/components/ScreenHeader';
 
 import AlertRow from '@/components/AlertRow';
+import { TabParamList } from '@/types/navigation';
 import { Alert } from '@/types/vehicle';
 
-export default function AlertsScreen() {
+type Props = BottomTabScreenProps<TabParamList, 'Alerts'>;
+
+export default function AlertsScreen({ navigation }: Props) {
   const [alertList, setAlertList] = useState<Alert[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -32,6 +38,22 @@ const unread = data.filter(a => !a.read);
 
   const unreadCount = alertList.filter(a => !a.read).length;
 
+  useEffect(() => {
+    navigation.setOptions({
+      tabBarBadge: unreadCount > 0 ? unreadCount : undefined,
+    });
+  }, [unreadCount]);
+
+  function handleMarkAsRead(id: string) {
+    setAlertList(prev =>
+      prev.map(a => a.id === id ? { ...a, read: true } : a)
+    );
+  }
+
+  const handleClearAll = () => {
+    setAlertList(prev => prev.map(a => ({ ...a, read: true })));
+  };
+
   if (loading) {
     return (
       <View style={styles.root}>
@@ -43,7 +65,17 @@ const unread = data.filter(a => !a.read);
 
   return (
     <View style={styles.root}>
-      <ScreenHeader title="Alerts" subtitle={`${unreadCount} unread`} />
+      <ScreenHeader
+        title="Alerts"
+        subtitle={`${unreadCount} unread`}
+        rightElement={
+          unreadCount > 0 ? (
+            <TouchableOpacity onPress={handleClearAll} activeOpacity={0.75}>
+              <Text style={styles.clearAll}>Clear All</Text>
+            </TouchableOpacity>
+          ) : undefined
+        }
+      />
 
       {/* Alert list */}
       <FlatList
@@ -51,7 +83,7 @@ const unread = data.filter(a => !a.read);
         keyExtractor={(item: Alert) => item.id}
         renderItem={({ item }) => (
           <View style={item.read ? styles.readItem : undefined}>
-            <AlertRow alert={item} />
+            <AlertRow alert={item} onPress={handleMarkAsRead} />
           </View>
         )}
         showsVerticalScrollIndicator={false}
@@ -68,5 +100,9 @@ const styles = StyleSheet.create({
   // Read items
   readItem: {
     opacity: 0.5,
+  },
+  clearAll: {
+    fontSize: 13,
+    color: '#FFFFFF',
   },
 });

@@ -22,11 +22,6 @@ export default function SettingsScreen({ navigation }: Props) {
     <View style={styles.root}>
       <ScreenHeader
         title="Settings"
-        rightElement={
-          <TouchableOpacity onPress={() => navigation.goBack()} activeOpacity={0.75}>
-            <Text style={styles.backIcon}>←</Text>
-          </TouchableOpacity>
-        }
       />
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -102,7 +97,7 @@ export default function SettingsScreen({ navigation }: Props) {
           onPress={() => navigation.navigate('Login')}
           activeOpacity={0.85}
         >
-          <Text style={styles.signOutText}>Sign Out</Text>
+          <Text style={styles.signOutText}>Log out</Text>
         </TouchableOpacity>
 
       </ScrollView>
@@ -114,10 +109,6 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
     backgroundColor: '#F1F5F9',
-  },
-  backIcon: {
-    fontSize: 22,
-    color: '#FFFFFF',
   },
 
   // Content

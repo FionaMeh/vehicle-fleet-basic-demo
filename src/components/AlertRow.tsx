@@ -6,6 +6,7 @@ import { Alert, AlertType } from '@/types/vehicle';
 
 type Props = {
   alert: Alert;
+  onPress: (id: string) => void;
 };
 
 function getSeverityColor(type: AlertType): string {
@@ -24,14 +25,17 @@ function getTypeLabel(type: AlertType): string {
   }
 }
 
-export default function AlertRow({ alert }: Props) {
+export default function AlertRow({ alert, onPress }: Props) {
   const [expanded, setExpanded] = useState(false);
   const color = getSeverityColor(alert.type);
 
   return (
     <TouchableOpacity
       style={[styles.row, { borderLeftColor: color }]}
-      onPress={() => setExpanded(!expanded)}
+      onPress={() => {
+        onPress(alert.id);
+        setExpanded(!expanded);
+      }}
       activeOpacity={0.85}
     >
       {/* Collapsed header */}
